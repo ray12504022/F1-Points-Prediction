@@ -75,7 +75,7 @@ Windows 可將 `python` 換成 `py -3`，安裝完成後也可雙擊 `run_window
 
 ## 資料與參考文獻
 
-- 計量經濟學第 9 組，課堂簡報《F1 賽事積分預測：以 2023 年預測 2024 年》、第九組書面報告第 4 至 8 頁及課堂 R 程式。沿用選題、變數與圖表設計，調整資料單位、預測時點和檢定方式。
+
 - [TracingInsights / RaceData，2026-12-07 快照](https://github.com/TracingInsights/RaceData/releases/tag/data-e3dc87c) 整理自 [jtrotman / Formula 1 Race Data](https://www.kaggle.com/datasets/jtrotman/formula-1-race-data)，近期資料由 [jolpica-f1](https://github.com/jolpica/jolpica-f1) 提供，亦包含 Ergast 的歷史資料。資料經篩選年份、刪減欄位、分離名單與目標、統計彙整及繪圖。資料與衍生成果按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 非商業、相同方式分享，並遵守 [jolpica-f1 使用條款](https://github.com/jolpica/jolpica-f1/blob/main/TERMS.md)。本專題與 F1 官方無隸屬關係。
 - 可選擇[下載原始 data.zip](https://github.com/TracingInsights/RaceData/releases/download/data-e3dc87c/data.zip)，再執行 `python prepare_data.py data.zip` 重建小型資料包。日常執行無須下載。原始檔的 SHA-256 為 `8741d3a6c06fa141618aced64c4e19400103d9e947109a348e2f6d706d0e2fdb`。
 - 官方積分核對可查閱 [2024 年度榜](https://www.formula1.com/en/results/2024/drivers) 與 [2025 年度榜](https://www.formula1.com/en/results/2025/drivers)。
