@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F1 車手年度積分預測｜2025 車手轉隊篩選</title>
+<style>
+:root{--ink:#162735;--muted:#536573;--red:#c73b19;--line:#ced7db;--paper:#fbfbf8;--soft:#ecf0ef;--ice:#e3eaec}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.56 system-ui,"Noto Sans CJK TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+button,select{color:inherit;font:inherit;cursor:pointer;background:transparent;border:1px solid var(--line);border-radius:0;padding:7px 14px}
+button:hover,select:hover{background:var(--soft)}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:inherit;text-underline-offset:4px}
+header,main,footer{width:min(1240px,92%);margin:auto}
+header{padding-top:24px}
+.line,.spread,.nav,.switch,.legend{display:flex;align-items:center;gap:16px}
+.line,.spread{justify-content:space-between}
+.line,.cap{color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.065em}
+.line{border-bottom:1px solid var(--line);padding-bottom:13px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.35vw,48px);line-height:1.2;letter-spacing:-.045em;margin:20px 0}
+h2{font-size:25px;letter-spacing:-.025em;line-height:1.35}
+h3{font-size:18px}
+.red,.num.em{color:var(--red)}
+.nav{gap:30px;border-bottom:2px solid var(--ink);overflow-x:auto}
+.nav button{border:0;border-bottom:4px solid transparent;padding:11px 0 10px;font-weight:650;white-space:nowrap}
+.nav button[aria-pressed=true]{color:var(--red);border-bottom-color:var(--red)}
+.nav button:hover{color:var(--red);background:none}
+.switch{gap:0}
+.switch button{font-size:15px;font-weight:650;padding:9px 17px;white-space:nowrap;border-right:0}
+.switch button:last-child{border-right:1px solid var(--line)}
+.switch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+section{padding:24px 0 8px}
+[hidden]{display:none!important}
+.small,small{color:var(--muted);font-size:14px}
+.lead{font-size:17px;max-width:890px;margin:9px 0 18px}
+.mode{display:flex;gap:26px;align-items:center}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:22px 0 26px;border-block:1px solid var(--line);padding:16px 0}
+.metric{padding-left:8%;border-left:1px solid var(--line)}
+.metric:first-child{padding:0;border:0}
+.num{display:block;font:bold clamp(29px,3.1vw,43px)/1.16 Arial,sans-serif;letter-spacing:-.045em;margin:4px 0 2px}
+.layout{display:grid;grid-template-columns:minmax(0,1.93fr) minmax(305px,1fr);gap:4%}
+.aside{align-self:start;position:sticky;top:18px;border-top:3px solid var(--ink);padding-top:14px}
+.legend{font-size:14px;color:var(--muted);gap:18px;margin:10px 0}
+.key{display:inline-block;width:11px;height:11px;margin-right:6px;background:var(--ink)}
+.key.pred{background:var(--red);border-radius:50%}
+.driverline{display:grid;grid-template-columns:34px 117px 1fr 53px 63px 63px;align-items:center;text-align:right;gap:6px;border:none;border-bottom:1px solid #dde3e5;width:100%;padding:8px 6px;font:15px/1.36 Arial,sans-serif}
+.driverline.head{font-family:inherit;line-height:1.4;font-size:13px;color:var(--muted);padding:6px}
+.driverline span:first-child,.driverline span:nth-child(2){text-align:left}
+.driverline .surname{font-weight:600}
+.driverline.sel{background:#fcebe4}
+.driverline:hover{background:var(--soft)}
+.track{position:relative;display:block;height:16px;background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px 25%);margin-right:8px}
+.track i{position:absolute;display:block}
+.track .connector{height:2px;background:#889ca7;top:7px}
+.track .real{width:10px;height:10px;top:3px;background:var(--ink);transform:translateX(-50%)}
+.track .forecast{width:11px;height:11px;top:2.5px;background:var(--red);border-radius:50%;transform:translateX(-50%);outline:1px solid var(--paper)}
+.track .forecast,.track .connector{transition:width .25s,left .25s}
+.tracklabels{display:flex;justify-content:space-between;font-size:11px;padding-right:6px}
+.aside h2{margin:7px 0}
+.aside .small{margin-top:7px}
+.aside .mini{width:100%;margin-top:16px;text-align:left;border:1px solid var(--ink);font-weight:650;padding:10px 12px}
+.aside .mini:hover{background:var(--ink);color:white}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.stats b{display:block;font:700 27px/1.38 Arial,sans-serif}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+th,td{font-size:15px;text-align:right;padding:10px 9px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:600;color:var(--muted);background:var(--soft)}
+th:first-child,td:first-child{text-align:left}
+td.best,.current{font-weight:700;color:var(--red)}
+tr.chosen{background:#fcebe4}
+.scroll{overflow-x:auto;margin:12px 0}
+.rule{margin:22px 0;border:0;border-top:1px solid var(--line)}
+.scenario{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;margin:23px 0 12px}
+.pair{display:flex;gap:18px;margin:8px 0 24px}
+.pair label{flex:1;font-weight:600;font-size:14px;color:var(--muted)}
+.pair select{display:block;width:100%;margin-top:6px;color:var(--ink);font-size:17px}
+.delta{font:700 55px/1.3 Arial,sans-serif;letter-spacing:-.045em}
+.barrow{display:grid;grid-template-columns:126px 1fr 66px;align-items:center;border:0;border-bottom:1px solid var(--line);width:100%;padding:9px 5px;gap:9px;font-size:15px;text-align:left}
+.barrow i{display:block;height:11px;background:#81929b}
+.barrow.sel i{background:var(--red)}
+.barrow.sel b,.barrow.sel span{color:var(--red)}
+.barrow b{text-align:right}
+.chart{display:block;width:100%;max-width:1040px;margin:auto;object-fit:contain}
+.mono{font:14px/1.6 ui-monospace,monospace;letter-spacing:.02em}
+.note{color:var(--muted);margin:14px 0;max-width:950px;line-height:1.8}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:20px 0}
+.twocol p{margin-top:9px}
+footer{border-top:1px solid var(--ink);margin:32px auto 0;padding:18px 0 26px;color:var(--muted);font-size:13px}
+footer a{display:inline-block}
+@media(max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr) 295px;gap:20px}
+ .driverline{grid-template-columns:24px 94px 1fr 40px 50px 51px;gap:4px;font-size:14px}
+ .mode{display:block}.mode .small{margin-top:10px}.metric{padding-left:6%}
+ .aside th,.aside td{font-size:13px;padding:8px 5px}
+}
+@media(max-width:820px){
+ .layout,.scenario,.twocol{display:flex;flex-direction:column;gap:22px}
+ .aside{position:static;width:100%}.layout .aside{order:-1}
+ .nav{gap:22px;font-size:15px}.switch button{flex:1;padding:8px 11px;font-size:14px}
+ .metrics{grid-template-columns:1fr 1fr;gap:16px 0;padding:12px 0;margin:17px 0}
+ .metrics .metric:nth-child(3){border:0;padding:0}.metric .small{font-size:13px}
+ .spread{flex-wrap:wrap;gap:8px}section{padding-top:18px}
+ h2{font-size:22px}h1{margin:16px 0}.line,.cap{font-size:11px;letter-spacing:.02em}
+ .aside .stats{margin:10px 0}.aside .scroll{margin:8px 0}
+ .line{padding-bottom:9px}.pair select{font-size:15px;padding:8px 4px}
+ .lead{font-size:15px}.legend{font-size:13px;gap:14px}.chartbar{flex-wrap:wrap}
+ .driverline{grid-template-columns:20px 83px 1fr 36px 46px 46px;font-size:13px;gap:3px}
+ .driverline.head{font-size:12px}.tracklabels span:nth-child(even){display:none}
+ .driverline .surname{font-size:12px}.barrow{grid-template-columns:104px 1fr 60px}
+ .pair{gap:10px}.delta{font-size:43px}.small{font-size:13px}header{padding-top:15px}
+ .switch{overflow-x:auto}th,td{font-size:13px;padding:8px 6px}
+}
+@media(max-width:460px){
+ .nav{gap:14px;font-size:14px}.nav button{padding:9px 0}
+ .switch button{font-size:13px;padding:8px 7px}.line span:last-child{display:none}
+ .tracklabels{font-size:10px}.legend{gap:10px}.driverline{padding-inline:1px}
+ .line span:first-child{font-size:12px}
+}
+.emph{font-weight:700;color:var(--red)}
+.paired{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.paired>div{min-width:0}
+#detailTitle{font-size:20px}
+#statIntro{margin-top:15px}
+#statIntro .metrics{margin-bottom:13px}
+#statNote{margin-top:9px}
+#statistics .scroll{margin-top:8px}
+#statsTable th,#statsTable td{padding-block:8px}
+#checkNote,#ageNote{max-width:none}
+#compareDriver{min-width:130px}
+#pairResult{font-size:17px;margin:10px 0}
+#fitInfo{margin:0 0 12px}
+#detailVars{margin:11px 0}
+#detailVars td{font-size:14px;padding:4px}
+#detailVars tr:first-child td{border-top:1px solid var(--line)}
+#detailVars tr td:nth-child(2){font-weight:600}
+@media(max-width:820px){
+ .paired{display:block}.paired>div+div{margin-top:21px}
+ .nav{display:grid;gap:0 12px;grid-template-columns:repeat(3,1fr)}
+ .nav button{padding-block:7px}
+ .nav button[aria-pressed=true]{border-bottom-color:var(--red)}
+ .metrics .num{font-size:27px}
+ .nav button{font-size:15px}
+ #checkTable td,#checkTable th{padding:8px 5px}
+ #fitInfo{font-size:13px}
+ .chart{min-width:620px}
+ .chartwrap{overflow-x:auto}
+ .chartbar{display:block}.chartbar .switch{margin-top:11px}
+}
+@media(max-width:430px){
+ .chartbar .switch{display:grid;grid-template-columns:1fr 1fr}
+ .chartbar .switch button{border:1px solid var(--line)}
+ .line span:last-child{display:none}
+}
+.filter{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:0 0 14px}.filter select{font-weight:650;font-size:16px;margin-left:6px}
+.access{margin:8px 0;font-size:14px;color:var(--muted)}
+h3{margin-bottom:8px}#regtable td{padding-block:8px}.case{margin:15px 0 6px;font-weight:bold}
+#tt td{padding:6px 7px}.driverline{grid-template-columns:30px 108px 1fr 45px 60px 64px}
+#roster td{font-size:14px}main{min-height:400px}.legend{flex-wrap:wrap}.note{margin-top:10px}
+.rule{border:0;border-top:1px solid var(--line);margin:20px 0}
+@media(max-width:980px){.driverline{grid-template-columns:26px 87px 1fr 40px 50px 50px}}
+@media(max-width:820px){.filter{gap:6px}.filter select{font-size:14px;margin-left:2px}.nav{grid-template-columns:repeat(3,1fr);gap:3px 9px}.nav button{font-size:14px}.driverline{grid-template-columns:22px 83px 1fr 34px 48px 44px;gap:3px;padding:8px 0;font-size:12px}.legend{gap:10px}}
+@media(max-width:380px){.driverline{grid-template-columns:20px 75px 1fr 30px 42px 42px;gap:1px}.filter select{max-width:72%;padding:6px 5px}}
+@media(max-width:820px){
+#roster :is(td,th):first-child,#changes :is(td,th):first-child{position:sticky;left:0;background:var(--paper);border-right:1px solid var(--line);z-index:1}
+#roster::before,#changes::before,#compareTable::before,#regtable::before{content:"左右滑動可看完整表格";display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+}
+</style></head>
+<body>
+<header>
+ <div class="line"><span>CHEME1004–02　／　計算機程式</span><span>2022–2025　／　多元線性迴歸</span></div>
+ <h1><span class="red">2025</span>　F1 車手年度積分預測</h1>
+ <div class="filter"><label for="scope">轉隊篩選 <select id="scope">
+  <option value="opening">2022 至 2025 開季（主分析）</option>
+  <option value="history">只查 2022–2024</option>
+  <option value="full">不排除（完整名單）</option>
+ </select></label><span id="scopeInfo" class="small"></span></div>
+ <nav class="nav" aria-label="報告章節">
+  <button data-page="forecast">積分預測</button><button data-page="rosterPage">篩選名單</button>
+  <button data-page="comparison">誤差比較</button><button data-page="stats">迴歸分析</button>
+  <button data-page="plots">圖表</button><button data-page="methods">研究方法</button>
+ </nav>
+</header>
+<main>
+<section id="forecast">
+ <div class="spread"><h2>六變數模型的預測結果</h2><select id="sort" aria-label="車手排序"><option value="actual">依實際排名</option><option value="pred">依預測排名</option><option value="error">依絕對誤差</option></select></div>
+ <div class="metrics" id="scores"></div>
+ <div class="layout"><div>
+  <div class="legend"><span><i class="key"></i>實際</span><span><i class="key pred"></i>預測</span><span>誤差 ＝ 實際 − 預測</span></div>
+  <div class="driverline head"><span>組內</span><span>車手</span><span class="tracklabels"><span>0</span><span>125</span><span>250</span><span>375</span><span>500</span></span><span>實際</span><span>預測</span><span>誤差</span></div>
+  <div id="rows"></div>
+  <p class="small note">左欄為所選名單內的實際名次。點選車手可查看組內預測名次及官方名次。</p>
+ </div>
+ <aside class="aside">
+  <div class="spread"><h3>車手詳情</h3><select id="driver" aria-label="選擇車手"></select></div>
+  <div id="detail" aria-live="polite"></div>
+ </aside></div>
+</section>
+<section id="rosterPage" hidden>
+ <div class="spread"><h2>哪些車手符合篩選條件？</h2><div class="switch" id="filterRows"><button data-keep="drop">已排除</button><button data-keep="test">驗證名單</button><button data-keep="all">全部紀錄</button></div></div>
+ <p id="rosterNote" class="lead"></p><div class="scroll" id="roster"></div>
+ <p class="note">數字為原本 40 筆訓練資料中該車手的列數。只要符合排除條件，所有年度的個人紀錄都從該組模型移除。車手可能只出現在訓練期或只出現在驗證期。</p>
+ <p class="note">同年跨隊代打也算跨隊。Alfa Romeo 與 Sauber 視作同隊，AlphaTauri 與 RB 也視作同隊。RB 和 Red Bull 則是不同車隊。新秀若查無轉隊紀錄就保留。篩選截止於 2025 首站，不看季中異動。</p>
+</section>
+<section id="comparison" hidden>
+ <h2>固定驗證名單，重訓後平均差幾分？</h2><p class="lead" id="compareNote"></p>
+ <div class="scroll" id="compareTable"></div>
+ <p class="small">每個模型都對照相同車手的真實年終積分。MAE 越低代表平均差距越小，RMSE 對少數大誤差更敏感。R² 越接近 1 越好。</p>
+ <hr class="rule"><h3>哪些車手的預測變準了？</h3>
+ <p class="small">改善分數為原模型絕對誤差減去重訓模型絕對誤差。正值表示更接近真實成績。</p>
+ <div id="changes" class="scroll"></div>
+</section>
+<section id="stats" hidden>
+ <div class="spread"><h2>模型 B 的六項變數</h2><div class="switch" id="regMode"><button data-reg="coef">迴歸係數</button><button data-reg="summary">描述統計</button></div></div>
+ <div id="training" class="metrics"></div><div class="scroll" id="regtable"></div>
+ <p class="note" id="regNote"></p>
+</section>
+<section id="plots" hidden>
+ <div class="spread chartbar"><h2>圖表</h2><div class="switch" id="plotswitch"><button data-plot="0">積分折線圖</button><button data-plot="1">車手誤差</button><button data-plot="2">殘差分布</button><button data-plot="3">相關係數</button></div></div>
+ <p class="note" id="plotNote"></p><div class="chartwrap"><img class="chart" id="chart" alt="統計圖表"></div>
+</section>
+<section id="methods" hidden>
+ <h2>先看車隊紀錄，再用上一季預測下一季</h2>
+ <p class="lead" id="methodNote"></p>
+ <div class="scroll" id="timing"></div>
+ <div class="twocol"><div><h3>什麼時候才讀答案？</h3>
+ <p>以 2025 年首站日期、名單與車隊模擬開季時的預測。Python 完成各組預測後才讀取年終榜。預測時不使用 2025 年的圈速、賽果或季中換隊資料。</p>
+ <p>每人每季一列。車隊使用上一季的官方總分除以兩席，保留完整車隊實力。個人表現缺失時使用篩選後上一季的中位數。沒有前一年成績者的上季積分設為零。</p></div>
+ <div><h3>為什麼保留對照模型？</h3>
+ <p>A 沿用前一年積分。B 包含年齡、年齡平方、起跑順位、最快單圈速度、車隊每席積分、進站時間。C 另加上季個人積分、排位、最快圈排名、退賽率、名次標準差與缺少歷史紀錄指標。</p>
+ <p>不再使用轉隊指標和新舊隊分差。另將 2022–2024 年已發放的最快圈加分從個人及車隊積分扣除，重新估計 B，檢查計分變動。三個名單人數不同，應在各自的名單內比較模型。這是事後選擇的樣本，結果只反映本次回測。</p></div></div>
+</section>
+</main>
+<footer>資料經篩選與彙整，取自 <a href="https://github.com/TracingInsights/RaceData/releases/tag/data-e3dc87c">TracingInsights / RaceData</a>、<a href="https://www.kaggle.com/datasets/jtrotman/formula-1-race-data">jtrotman</a>、<a href="https://github.com/jolpica/jolpica-f1">jolpica-f1</a>。依 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 分享。非官方課程專題。</footer>
+<script>
+"use strict";
+const all=/*PAYLOAD*/null;
+const $=id=>document.getElementById(id);
+const f=(v,n=2)=>v==null?"—":Number(v).toFixed(n);
+const sign=(v,n=2)=>(v>0?"+":"")+f(v,n);
+const esc=value=>String(value).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+const metric=(label,value,note,focus=false)=>'<div class="metric"><span class="small">'+label+'</span><span class="num '+(focus?'em':'')+'">'+value+'</span><span class="small">'+note+'</span></div>';
+const table=(head,rows)=>"<table><thead><tr>"+head.map(x=>"<th>"+x+"</th>").join("")+"</tr></thead><tbody>"+rows.map(row=>"<tr>"+row.map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+function buttons(container,attr,fn){
+ document.querySelector(container).addEventListener("click",e=>{
+ const b=e.target.closest("button");if(b&&b.dataset[attr]!=null)fn(b.dataset[attr]);});
+}
+function mark(container,attr,val){document.querySelectorAll(container+" button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[attr]===val)))}
+let sample="opening",data=all.opening,drivers=data.predictions,code="NOR",rosterView="drop",reg="coef",plotIndex="0";
+const perf=name=>data.comparison.find(r=>r.model===name);
+function switchScope(){
+ sample=$("scope").value;data=all[sample];drivers=data.predictions;
+ if(!drivers.some(d=>d.code===code))code="NOR";
+ rosterView=sample==="full"?"test":"drop";
+ $("scopeInfo").textContent="訓練 "+data.train_n+" 筆　／　驗證 "+drivers.length+" 人　／　首站名單排除 "+(20-drivers.length)+" 人";
+ $("driver").innerHTML=drivers.map(d=>'<option value="'+d.code+'">'+esc(d.surname)+'</option>').join("");
+ forecast();roster();compare();stats();plot();
+ $("methodNote").textContent=sample==="opening"?"主分析排除 2022–2024 年任何正賽跨隊出賽者，也排除 2025 開季改投其他隊伍者。":sample==="history"?"對照組只篩選 2022–2024 的轉隊，保留 2025 開季才換隊者。":"對照組保留完整首站名單。";
+ $("timing").innerHTML=table(["表現資料","開季陣容","參照積分","筆數"],[["2022","2023","2023 年終（訓練）",data.n23],["2023","2024","2024 年終（訓練）",data.n24],["2024","2025","2025 年終（驗證）",drivers.length]]);
+}
+function forecast(){
+ const b=perf("B"),old=perf("unfiltered");
+ $("scores").innerHTML=metric("平均絕對誤差　MAE",f(b.MAE),"分／人",true)+metric("均方根誤差　RMSE",f(b.RMSE),"分，反映大誤差")+metric("預測 R²",f(b.R2,4),"以本組平均積分為基準")+metric("原模型 MAE",f(old.MAE),"同一批 "+b.n+" 人");
+ const order=$("sort").value;
+ const rows=drivers.slice().sort((a,b)=>order==="actual"?a.official_rank-b.official_rank:order==="pred"?b.B-a.B:Math.abs(b.resid_B)-Math.abs(a.resid_B));
+ $("rows").innerHTML=rows.map(d=>{
+ const x=d.actual/5,y=d.B/5;
+ return '<button class="driverline" data-code="'+d.code+'"><span>'+d.rank_actual+'</span><span class="surname">'+esc(d.surname)+'</span><span class="track"><i class="connector" style="left:'+Math.min(x,y)+'%;width:'+Math.abs(x-y)+'%"></i><i class="real" style="left:'+x+'%"></i><i class="forecast" style="left:'+y+'%"></i></span><span>'+d.actual+'</span><span class="red">'+f(d.B,1)+'</span><span>'+sign(d.resid_B,1)+'</span></button>';
+ }).join("");detail();
+}
+function detail(){
+ const d=drivers.find(d=>d.code===code);$("driver").value=code;
+ document.querySelectorAll("#rows button").forEach(b=>{b.classList.toggle("sel",b.dataset.code===code);b.setAttribute("aria-pressed",String(b.dataset.code===code))});
+ $("detail").innerHTML='<p class="access">'+esc(d.team)+'　／　官方第 '+d.official_rank+' 名</p><div class="stats"><div><small>實際積分</small><b>'+d.actual+'</b></div><div><small>模型 B 預測</small><b class="red">'+f(d.B)+'</b></div></div><div class="scroll" id="tt">'+table(["本組名次","預測第 "+d.rank_B+" 名，實際第 "+d.rank_actual+" 名"],[["原模型預測",f(d.unfiltered)],["實際 − 預測",sign(d.resid_B)],["開季年齡",f(d.age)+" 歲"],["平均起跑順位",f(d.grid)],["最快單圈平均速度",f(d.fastestLapSpeed)+" km/h"],["車隊上季每席積分",f(d.avg_constructor_points,1)],["平均進站時間",f(d.avg_pit_duration)+" 秒"]])+'</div><p class="small">'+(d.no_history?"上季無成績。個人表現以該組上一季中位數補值。":"上季有效正賽 "+d.starts+" 場。")+(d.B_raw<0?" 原始預測 "+f(d.B_raw)+" 分，下限設為 0。":"")+"</p>";
+}
+function roster(){
+ mark("#filterRows","keep",rosterView);
+ const q=data.roster.filter(r=>rosterView==="drop"?r.removed:rosterView==="test"?r.in_2025&&!r.removed:true);
+ $("rosterNote").textContent="共排除 "+data.roster.filter(r=>r.removed).length+" 位車手。原訓練資料 40 筆，現採用 "+data.train_n+" 筆，2025 首站 20 人中保留 "+drivers.length+" 人。";
+ $("roster").innerHTML=table(["車手","2022","2023","2024","2025 首站","原訓練筆數","篩選結果"],q.map(d=>[esc(d.surname),esc(d.team_2022),esc(d.team_2023),esc(d.team_2024),esc(d.team_2025),d.train_rows_before,d.removed?'<strong class="red">'+esc(d.basis)+'</strong>':esc(d.basis)]));
+}
+function compare(){
+ const before=perf("unfiltered"),b=perf("B"),delta=before.MAE-b.MAE;
+ $("compareNote").textContent=sample==="full"?"完整名單使用原模型的 40 筆資料。上方選單可切換排除轉隊者後的結果。":"固定同一批 "+b.n+" 人，從 40 筆訓練資料中排除轉隊車手後，MAE 從 "+f(before.MAE)+" 變成 "+f(b.MAE)+" 分，每人平均"+(delta>=0?"減少 ":"增加 ")+f(Math.abs(delta))+" 分。共有 "+drivers.filter(d=>d.gain>0).length+" 位車手的預測更接近實際積分。";
+ const names={B:"B　六變數模型",unfiltered:"原六變數模型（未篩選訓練）",A:"A　沿用上季積分",C:"C　加入六項個人資料",no_team:"B　拿掉車隊積分",without_bonus:"B　扣掉過去最快圈加分"};
+ $("compareTable").innerHTML=table(["方法","訓練筆數","驗證人數","MAE ↓","RMSE ↓","預測 R² ↑"],data.comparison.map(m=>[names[m.model],m.train_n||"—",m.n,f(m.MAE),f(m.RMSE),f(m.R2,4)]));
+ $("compareTable").querySelectorAll("tbody tr")[2].classList.add("chosen");
+ $("changes").innerHTML=table(["車手","原模型","目前模型 B","實際","改善分數"],drivers.slice().sort((a,b)=>b.gain-a.gain).map(d=>[esc(d.surname),f(d.unfiltered),f(d.B),d.actual,sign(d.gain)]));
+}
+function stats(){
+ mark("#regMode","reg",reg);
+ const r=data.diagnostics.find(x=>x.model==="B");
+ $("training").innerHTML=metric("訓練樣本",r.n+" 筆",r.drivers+" 位不同車手")+metric("訓練 R²",f(r.R2_train,4),"訓練樣本擬合值")+metric("調整後 R²",f(r.adj_R2,4),"考慮變數數量")+metric("Wald F("+r.df1+", "+r.df2+")",f(r.F),"p "+(r.F_p<.0001?"&lt; 0.0001":"= "+f(r.F_p,4)));
+ const terms=data.coefficients.filter(x=>x.model==="B");
+ const summary=data.summary.filter(x=>x.term==="actual"||terms.some(y=>y.term===x.term));
+ $("regtable").innerHTML=reg==="coef"?table(["變數","係數","群聚標準誤","t 值","p 值"],terms.map(x=>[x.feature,f(x.beta,4),f(x.cluster_se,4),f(x.t,3),x.p<.0001?"&lt; 0.0001":f(x.p,4)])):table(["變數","平均","標準差","變異數","與年終積分的相關係數"],summary.map(x=>[x.feature,f(x.mean,3),f(x.std,3),f(x.var,3),f(x.pearson_r,3)]));
+ $("regNote").textContent="每位車手可重複出現，依車手分群計算標準誤。年齡與平方項聯合檢定 p = "+f(r.age_p,4)+"。"+(r.vertex_in_sample?"":"曲線頂點落在訓練年齡範圍以外。")+"樣本小，檢定僅供探索，不能把係數當成因果效果。";
+}
+function plot(){
+ mark("#plotswitch","plot",plotIndex);
+ const msg=["依實際年終排名排列。紅色圓點為實際，藍綠色菱形為預測。","向右代表模型低估，向左代表模型高估。","誤差為實際減預測，每組寬度 50 分。","訓練資料與年度積分的 Pearson 相關係數。"][plotIndex];
+ $("plotNote").textContent=msg;$("chart").alt=msg;$("chart").src="data:image/png;base64,"+data.plots[+plotIndex];
+}
+function page(id){mark(".nav","page",id);document.querySelectorAll("main section").forEach(s=>s.hidden=s.id!==id);window.scrollTo(0,0)}
+buttons(".nav","page",page);buttons("#filterRows","keep",v=>{rosterView=v;roster()});buttons("#regMode","reg",v=>{reg=v;stats()});buttons("#plotswitch","plot",v=>{plotIndex=v;plot()});
+buttons("#rows","code",v=>{code=v;detail();if(innerWidth<=820)$("detail").scrollIntoView({block:"start"})});
+$("driver").onchange=e=>{code=e.target.value;detail()};$("sort").onchange=forecast;$("scope").onchange=switchScope;
+switchScope();page("forecast");
+</script></body></html>

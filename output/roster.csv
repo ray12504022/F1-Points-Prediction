@@ -1,0 +1,32 @@
+﻿driverId,code,surname,team_2022,team_2023,team_2024,team_2025,removed,in_2025,train_rows_before,basis
+848,ALB,Albon,Williams,Williams,Williams,Williams,False,True,2,保留
+4,ALO,Alonso,Alpine F1 Team,Aston Martin,Aston Martin,Aston Martin,True,True,2,2022–24 跨隊
+863,ANT,Antonelli,—,—,—,Mercedes,False,True,0,保留
+860,BEA,Bearman,—,—,Ferrari → Haas F1 Team,Haas F1 Team,True,True,0,2022–24 跨隊
+864,BOR,Bortoleto,—,—,—,Sauber,False,True,0,保留
+822,BOT,Bottas,Alfa Romeo,Alfa Romeo,Sauber,—,False,False,2,未列 2025 首站
+861,COL,Colapinto,—,—,Williams,—,False,False,0,未列 2025 首站
+862,DOO,Doohan,—,—,Alpine F1 Team,Alpine F1 Team,False,True,0,保留
+842,GAS,Gasly,AlphaTauri,Alpine F1 Team,Alpine F1 Team,Alpine F1 Team,True,True,2,2022–24 跨隊
+865,HAD,Hadjar,—,—,—,RB F1 Team,False,True,0,保留
+1,HAM,Hamilton,Mercedes,Mercedes,Mercedes,Ferrari,True,True,2,2025 開季換隊
+807,HUL,Hülkenberg,Aston Martin,Haas F1 Team,Haas F1 Team,Sauber,True,True,2,2022–24 跨隊
+849,LAT,Latifi,Williams,—,—,—,False,False,0,未列 2025 首站
+859,LAW,Lawson,—,AlphaTauri,RB F1 Team,Red Bull,True,True,0,2025 開季換隊
+844,LEC,Leclerc,Ferrari,Ferrari,Ferrari,Ferrari,False,True,2,保留
+825,MAG,Magnussen,Haas F1 Team,Haas F1 Team,Haas F1 Team,—,False,False,2,未列 2025 首站
+846,NOR,Norris,McLaren,McLaren,McLaren,McLaren,False,True,2,保留
+839,OCO,Ocon,Alpine F1 Team,Alpine F1 Team,Alpine F1 Team,Haas F1 Team,True,True,2,2025 開季換隊
+857,PIA,Piastri,—,McLaren,McLaren,McLaren,False,True,2,保留
+815,PER,Pérez,Red Bull,Red Bull,Red Bull,—,False,False,2,未列 2025 首站
+817,RIC,Ricciardo,McLaren,AlphaTauri,RB F1 Team,—,True,False,1,2022–24 跨隊
+847,RUS,Russell,Mercedes,Mercedes,Mercedes,Mercedes,False,True,2,保留
+832,SAI,Sainz,Ferrari,Ferrari,Ferrari,Williams,True,True,2,2025 開季換隊
+858,SAR,Sargeant,—,Williams,Williams,—,False,False,2,未列 2025 首站
+854,MSC,Schumacher,Haas F1 Team,—,—,—,False,False,0,未列 2025 首站
+840,STR,Stroll,Aston Martin,Aston Martin,Aston Martin,Aston Martin,False,True,2,保留
+852,TSU,Tsunoda,AlphaTauri,AlphaTauri,RB F1 Team,RB F1 Team,False,True,2,保留
+830,VER,Verstappen,Red Bull,Red Bull,Red Bull,Red Bull,False,True,2,保留
+20,VET,Vettel,Aston Martin,—,—,—,False,False,0,未列 2025 首站
+855,ZHO,Zhou,Alfa Romeo,Alfa Romeo,Sauber,—,False,False,2,未列 2025 首站
+856,DEV,de Vries,Williams,AlphaTauri,—,—,True,False,1,2022–24 跨隊
